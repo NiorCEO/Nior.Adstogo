@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir Atelier — Arizona Empire Playbook</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --ink:    #0c0c0c;
+  --paper:  #f4f1eb;
+  --dim:    #7a7570;
+  --rule:   #ddd8d0;
+  --gold:   #b8a882;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+  padding: 0 32px;
+}
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 52px;
+}
+.nav-brand {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* TABS */
+.tabs-bar {
+  background: var(--ink);
+  padding: 0 32px;
+}
+.tabs-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 16px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab-btn:hover { color: #aaa; }
+.tab-btn.active { color: var(--paper); border-bottom-color: var(--gold); }
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* SECTIONS */
+section { padding: 60px 0; border-bottom: 1px solid var(--rule); }
+section:last-child { border-bottom: none; }
+
+/* TYPE */
+.eyebrow {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: block;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 12px;
+}
+
+p { color: #2d2a26; }
+.muted { color: var(--dim); font-size: 0.95rem; }
+
+/* HERO */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 32px 72px;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.hero h1 { color: var(--paper); margin-bottom: 20px; }
+.hero .sub {
+  font-size: 1.1rem;
+  color: #888;
+  max-width: 560px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #1e1e1e;
+  border: 1px solid #1e1e1e;
+  max-width: 520px;
+}
+.stat-cell {
+  background: var(--ink);
+  padding: 20px 24px;
+}
+.stat-cell .num {
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-cell .label {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* OFFER CARDS */
+.offers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 8px;
+}
+.offer-card {
+  background: var(--paper);
+  padding: 28px 24px 32px;
+  position: relative;
+}
+.offer-card.featured { background: var(--ink); color: var(--paper); }
+.offer-card .badge {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: block;
+}
+.offer-card .price {
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.offer-card.featured .price { color: var(--paper); }
+.offer-card .cadence {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 20px;
+}
+.offer-card.featured .cadence { color: #555; }
+.offer-card .offer-name {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.offer-card.featured .offer-name { color: var(--paper); }
+.offer-card ul {
+  list-style: none;
+  margin-top: 16px;
+}
+.offer-card ul li {
+  font-size: 0.88rem;
+  color: var(--dim);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  padding-left: 14px;
+  position: relative;
+}
+.offer-card ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.offer-card.featured ul li { color: #666; border-color: #1e1e1e; }
+
+/* COPY BLOCKS */
+.copy-block {
+  background: var(--ink);
+  padding: 24px 28px;
+  margin: 16px 0;
+  position: relative;
+}
+.copy-block .ctag {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 12px;
+  display: block;
+}
+.copy-block pre {
+  font-family: 'Georgia', serif;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #b8b4ac;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.copy-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #555;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.copy-btn:hover { color: #888; border-color: #444; }
+.copy-btn.ok { color: var(--gold); border-color: var(--gold); }
+
+/* STEPS */
+.step-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.step-row:last-child { border-bottom: none; }
+.step-label {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 3px;
+}
+.step-content h4 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.step-content p { font-size: 0.92rem; color: var(--dim); }
+
+/* TARGET TABLE */
+.target-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.target-table th {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--rule);
+}
+.target-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+.target-table tr:last-child td { border-bottom: none; }
+.target-table tr:hover td { background: rgba(0,0,0,0.02); }
+.hot { color: var(--gold); font-size: 0.8rem; }
+
+/* AI PROMPT GRID */
+.prompt-grid { display: flex; flex-direction: column; gap: 0; }
+
+/* WEBSITE PREVIEW */
+.site-preview {
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  margin-top: 16px;
+}
+.site-preview-bar {
+  background: #e8e4dc;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+.dot.r { background: #ff5f57; }
+.dot.y { background: #febc2e; }
+.dot.g { background: #28c840; }
+.url-bar {
+  flex: 1;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 3px 12px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  margin-left: 8px;
+}
+.site-frame {
+  background: #fff;
+  padding: 0;
+  min-height: 480px;
+}
+
+/* MINI WEBSITE INSIDE PREVIEW */
+.mw-hero {
+  background: #0c0c0c;
+  padding: 48px 40px;
+  color: #f4f1eb;
+}
+.mw-logo {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 32px;
+}
+.mw-h1 {
+  font-family: 'Georgia', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.mw-sub {
+  font-size: 0.9rem;
+  color: #777;
+  max-width: 440px;
+  margin-bottom: 28px;
+  line-height: 1.65;
+}
+.mw-btn {
+  display: inline-block;
+  border: 1px solid #333;
+  padding: 10px 24px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  text-decoration: none;
+}
+.mw-services {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: #eee;
+  border-bottom: 1px solid #eee;
+}
+.mw-svc {
+  background: #fff;
+  padding: 24px 20px;
+}
+.mw-svc-name {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.mw-svc-price {
+  font-family: 'Georgia', serif;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: #0c0c0c;
+  margin-bottom: 6px;
+}
+.mw-svc-desc { font-size: 0.8rem; color: #999; line-height: 1.55; }
+.mw-contact {
+  padding: 32px 40px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mw-contact-text { font-family: 'Georgia', serif; font-size: 1rem; color: #333; }
+.mw-contact-link {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #aaa;
+  text-decoration: none;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 2px;
+}
+
+/* INCOME TRACKER */
+.income-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 8px;
+}
+.income-cell {
+  background: var(--paper);
+  padding: 24px 20px;
+  text-align: center;
+}
+.income-cell .month {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.income-cell .amount {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.income-cell .breakdown {
+  font-size: 0.75rem;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  padding: 40px 32px;
+  text-align: center;
+}
+.footer-inner { max-width: 900px; margin: 0 auto; }
+.footer-brand {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #444;
+  margin-bottom: 8px;
+}
+.footer-tag {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+@media (max-width: 640px) {
+  .offers { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .income-grid { grid-template-columns: 1fr 1fr; }
+  .step-row { grid-template-columns: 1fr; gap: 6px; }
+  .mw-services { grid-template-columns: 1fr; }
+  .mw-contact { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .nav-links { display: none; }
+  .tabs-inner { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">Noir Atelier</span>
+    <ul class="nav-links">
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#targets">AZ Targets</a></li>
+      <li><a href="#scripts">Scripts</a></li>
+      <li><a href="#deliver">Deliver</a></li>
+      <li><a href="#income">Income</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('playbook')">Playbook</button>
+    <button class="tab-btn" onclick="switchTab('website')">Sample Client Site</button>
+    <button class="tab-btn" onclick="switchTab('offerpage')">Your Offer Page</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ PLAYBOOK ═══ -->
+<div id="panel-playbook" class="panel active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Arizona Empire — Zero Capital Playbook</span>
+      <h1>One service.<br>Three offers.<br>Real income.</h1>
+      <p class="sub">No audience. No ad spend. No software to build. Just AI-assisted services sold to local Phoenix businesses who need them now.</p>
+      <div class="hero-stats">
+        <div class="stat-cell">
+          <div class="num">$100</div>
+          <div class="label">First client target</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num">$450</div>
+          <div class="label">Month one realistic</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num">$1,500</div>
+          <div class="label">Month three potential</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- OFFERS -->
+    <section id="offers">
+      <span class="eyebrow">The Offer Stack</span>
+      <h2>Three tiers. One conversation.</h2>
+      <p class="muted" style="margin-bottom:32px;">Lead with Content. Upsell to Website. Bundle for recurring revenue.</p>
+
+      <div class="offers">
+        <div class="offer-card">
+          <span class="badge">Starter</span>
+          <div class="price">$100</div>
+          <div class="cadence">/ month</div>
+          <div class="offer-name">Social Content</div>
+          <ul>
+            <li>12 posts per month</li>
+            <li>Custom captions + hashtags</li>
+            <li>Google Doc delivery</li>
+            <li>48hr turnaround</li>
+            <li>1 revision included</li>
+          </ul>
+        </div>
+
+        <div class="offer-card featured">
+          <span class="badge">⭑ Best Offer</span>
+          <div class="price">$350</div>
+          <div class="cadence">setup + $150/mo</div>
+          <div class="offer-name">Website + Content Bundle</div>
+          <ul>
+            <li>5-page Carrd website</li>
+            <li>All copy written by AI</li>
+            <li>Custom to their business</li>
+            <li>12 posts/month ongoing</li>
+            <li>Google Business optimization</li>
+          </ul>
+        </div>
+
+        <div class="offer-card">
+          <span class="badge">One-time</span>
+          <div class="price">$200</div>
+          <div class="cadence">one-time</div>
+          <div class="offer-name">Website Only</div>
+          <ul>
+            <li>5-page clean website</li>
+            <li>Built on Carrd.co</li>
+            <li>Mobile responsive</li>
+            <li>Contact form included</li>
+            <li>Delivered in 48hrs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AZ TARGETS -->
+    <section id="targets">
+      <span class="eyebrow">Phoenix / Scottsdale Targets</span>
+      <h2>Who to contact first.</h2>
+      <p class="muted" style="margin-bottom:28px;">These business types are cash-rich, time-poor, and underserved online. Every one of them is findable on Google Maps in 10 minutes.</p>
+
+      <table class="target-table">
+        <thead>
+          <tr>
+            <th>Business Type</th>
+            <th>Why They Need You</th>
+            <th>Best Offer</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Barbershops</strong></td>
+            <td>Live off repeat clients. No time to post. Strong local pride.</td>
+            <td>Bundle</td>
+            <td><span class="hot">★★★ Hot</span></td>
+          </tr>
+          <tr>
+            <td><strong>Nail Salons</strong></td>
+            <td>Visual product. Instagram is their storefront. Most don't use it.</td>
+            <td>Content</td>
+            <td><span class="hot">★★★ Hot</span></td>
+          </tr>
+          <tr>
+            <td><strong>Auto Detailers</strong></td>
+            <td>Before/after content = viral. Zero digital presence.</td>
+            <td>Bundle</td>
+            <td><span class="hot">★★★ Hot</span></td>
+          </tr>
+          <tr>
+            <td><strong>Food Trucks</strong></td>
+            <td>Location changes daily. Need consistent social urgently.</td>
+            <td>Content</td>
+            <td><span class="hot">★★ Strong</span></td>
+          </tr>
+          <tr>
+            <td><strong>Personal Trainers</strong></td>
+            <td>Solo operators. No time. Need credibility content.</td>
+            <td>Bundle</td>
+            <td><span class="hot">★★ Strong</span></td>
+          </tr>
+          <tr>
+            <td><strong>Med Spas</strong></td>
+            <td>High ticket. Scottsdale market. Will pay premium.</td>
+            <td>Website + Bundle</td>
+            <td><span class="hot">★★ Upsell</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tattoo Studios</strong></td>
+            <td>Artists, not marketers. Portfolio content = bookings.</td>
+            <td>Content</td>
+            <td><span class="hot">★★ Strong</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SCRIPTS -->
+    <section id="scripts">
+      <span class="eyebrow">The Exact Words</span>
+      <h2>Copy. Send. Close.</h2>
+
+      <div class="step-row">
+        <span class="step-label">DM — Day 1</span>
+        <div class="step-content">
+          <h4>First contact (Instagram DM or Google Business message)</h4>
+          <p>Short. No pitch. Ends with a question they can say yes to in two seconds.</p>
+          <div class="copy-block">
+            <span class="ctag">First DM — copy/paste</span>
+            <button class="copy-btn" onclick="cp(this,'s1')">Copy</button>
+            <pre id="s1">Hi [Name] — I help local Phoenix businesses like yours look more professional online. I write social content and build simple websites. Can I send you a free sample post for [Business Name]?</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Follow-up — Day 2</span>
+        <div class="step-content">
+          <h4>Send the free sample + soft pitch</h4>
+          <p>Write their sample in Claude using the AI prompt below. Takes 3 minutes. This is where most deals close.</p>
+          <div class="copy-block">
+            <span class="ctag">Sample delivery + offer — copy/paste</span>
+            <button class="copy-btn" onclick="cp(this,'s2')">Copy</button>
+            <pre id="s2">Here's a free sample for [Business Name]:
+
+"[Paste AI-written caption here]"
+
+I can write 12 of these a month for $100 — delivered in a Google Doc, ready to copy and post. If you also want a clean professional website, I do a bundle for $350 setup + $150/month. Let me know which direction works for you.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Close — Day 5</span>
+        <div class="step-content">
+          <h4>One follow-up. Creates urgency without pressure.</h4>
+          <div class="copy-block">
+            <span class="ctag">Closing follow-up — copy/paste</span>
+            <button class="copy-btn" onclick="cp(this,'s3')">Copy</button>
+            <pre id="s3">Hey [Name] — just circling back. I'm only taking 3 new clients in Phoenix this month at the intro rate. Happy to lock in [Business Name] if the timing works.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Upsell — Day 25</span>
+        <div class="step-content">
+          <h4>When they're happy with content, pitch the website</h4>
+          <div class="copy-block">
+            <span class="ctag">Website upsell — copy/paste</span>
+            <button class="copy-btn" onclick="cp(this,'s4')">Copy</button>
+            <pre id="s4">Hey [Name] — glad the content has been working. One thing I noticed is [Business Name] doesn't have a professional website. I can build you a clean 5-page site for $200 one-time — or bundle it with the content for $150/month going forward. Want me to put together a quick preview?</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Renewal</span>
+        <div class="step-content">
+          <h4>Day 25 of every month — recurring income secured</h4>
+          <div class="copy-block">
+            <span class="ctag">Monthly renewal — copy/paste</span>
+            <button class="copy-btn" onclick="cp(this,'s5')">Copy</button>
+            <pre id="s5">Hey [Name] — next month's content is ready to go. Same rate. Want me to keep it running?</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVER -->
+    <section id="deliver">
+      <span class="eyebrow">Delivery System</span>
+      <h2>AI does the work. You collect the payment.</h2>
+
+      <div class="step-row">
+        <span class="step-label">Content</span>
+        <div class="step-content">
+          <h4>12 posts in under 20 minutes</h4>
+          <p>Open Claude or ChatGPT. Paste this prompt. Edit lightly. Drop into Google Doc. Done.</p>
+          <div class="copy-block">
+            <span class="ctag">Content AI prompt — copy/paste into Claude</span>
+            <button class="copy-btn" onclick="cp(this,'p1')">Copy</button>
+            <pre id="p1">Write 12 Instagram captions for a local business called [Name] in Phoenix, AZ. They offer [service/product]. Their tone is [casual/professional/bold]. This month they want to highlight [thing 1], [thing 2], and [thing 3]. Each caption: 3–5 sentences, ends with a call to action, includes 5 relevant local hashtags. Make every post distinct. No repetition.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Website</span>
+        <div class="step-content">
+          <h4>Full website copy in 10 minutes</h4>
+          <p>Use Claude to write all the copy first. Then paste it into Carrd.co ($19/yr). Pick a minimal template. Done in 2–3 hours per client.</p>
+          <div class="copy-block">
+            <span class="ctag">Website copy AI prompt — copy/paste into Claude</span>
+            <button class="copy-btn" onclick="cp(this,'p2')">Copy</button>
+            <pre id="p2">Write complete website copy for a local business called [Name] in Phoenix, AZ. They offer [service]. Tone: [professional/warm/bold]. Write copy for 5 sections: (1) Hero headline + subheadline + CTA button, (2) About section (3–4 sentences), (3) Services section (3 services with name, one-line description, and price), (4) Why choose us (3 short bullet points), (5) Contact section with a strong closing line. Keep it clean, confident, and local.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Payment</span>
+        <div class="step-content">
+          <h4>Collect money before you deliver</h4>
+          <p>Venmo, CashApp, or PayPal. Send the invoice link, wait for payment, then deliver. Simple. No exceptions.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <span class="step-label">Tools</span>
+        <div class="step-content">
+          <h4>Everything you need (all free or near-free)</h4>
+          <p style="margin-bottom:12px;">Claude / ChatGPT — content and copy writing<br>
+          Carrd.co — websites ($19/yr for Pro)<br>
+          Google Docs — content delivery<br>
+          Canva — if they need simple graphics<br>
+          Venmo / CashApp — payment collection</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCOME PROJECTION -->
+    <section id="income">
+      <span class="eyebrow">Income Roadmap</span>
+      <h2>Conservative. Achievable. Real.</h2>
+      <p class="muted" style="margin-bottom:28px;">Based on closing 1–2 clients per week and retaining them monthly.</p>
+
+      <div class="income-grid">
+        <div class="income-cell">
+          <div class="month">Week 1–2</div>
+          <div class="amount">$300</div>
+          <div class="breakdown">1 website $200<br>1 content $100</div>
+        </div>
+        <div class="income-cell">
+          <div class="month">Month 1</div>
+          <div class="amount">$600</div>
+          <div class="breakdown">1 bundle $350<br>2 content × $100<br>+ 1 renewal $100</div>
+        </div>
+        <div class="income-cell">
+          <div class="month">Month 2</div>
+          <div class="amount">$950</div>
+          <div class="breakdown">3 recurring clients<br>2 new websites<br>growing base</div>
+        </div>
+        <div class="income-cell">
+          <div class="month">Month 3</div>
+          <div class="amount">$1,500+</div>
+          <div class="breakdown">6–8 monthly clients<br>upsells + referrals<br>raise rates to $150</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</div><!-- /playbook panel -->
+
+
+<!-- ═══════════════════════════════════ SAMPLE WEBSITE ═══ -->
+<div id="panel-website" class="panel">
+  <div class="container" style="padding-top:48px; padding-bottom:48px;">
+    <span class="eyebrow">Client Deliverable Preview</span>
+    <h2>This is what you build for them.</h2>
+    <p class="muted" style="margin-bottom:24px;">A clean, minimal 5-section website. Built on Carrd in 2–3 hours. Worth $200–350 to any local Phoenix business without one. Customize the business name, colors, and copy using the AI prompt from the Playbook tab.</p>
+
+    <div class="site-preview">
+      <div class="site-preview-bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <div class="url-bar">phoenixperfectdetailing.com</div>
+      </div>
+      <div class="site-frame">
+
+        <!-- MINI WEBSITE: AUTO DETAILER EXAMPLE -->
+        <div class="mw-hero">
+          <div class="mw-logo">Phoenix Perfect Detailing</div>
+          <div class="mw-h1">Your car deserves<br>better than a drive-through.</div>
+          <div class="mw-sub">Mobile auto detailing across Phoenix, AZ. We come to you. Your car leaves looking brand new.</div>
+          <a href="#" class="mw-btn">Book a Detail</a>
+        </div>
+
+        <div class="mw-services">
+          <div class="mw-svc">
+            <div class="mw-svc-name">Basic Detail</div>
+            <div class="mw-svc-price">$89</div>
+            <div class="mw-svc-desc">Full interior vacuum, wipe-down, exterior hand wash and dry.</div>
+          </div>
+          <div class="mw-svc">
+            <div class="mw-svc-name">Premium Detail</div>
+            <div class="mw-svc-price">$149</div>
+            <div class="mw-svc-desc">Everything in Basic plus deep seat cleaning, glass polish, and tire shine.</div>
+          </div>
+          <div class="mw-svc">
+            <div class="mw-svc-name">Full Ceramic</div>
+            <div class="mw-svc-price">$349</div>
+            <div class="mw-svc-desc">Ceramic coating + paint correction. Protection that lasts 2–5 years.</div>
+          </div>
+        </div>
+
+        <div class="mw-contact">
+          <div class="mw-contact-text">Ready to book? We're available 7 days a week across Phoenix.</div>
+          <a href="#" class="mw-contact-link">Text us to schedule →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <p style="margin-top:24px; color:var(--dim); font-size:0.88rem;">↑ This exact layout — adapted for any business type — is what you charge $200–350 to build. Swap the business name, service list, and pricing. Takes 2–3 hours on Carrd.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ OFFER PAGE ═══ -->
+<div id="panel-offerpage" class="panel">
+  <div class="container" style="padding-top:48px; padding-bottom:48px;">
+    <span class="eyebrow">Your Offer Page</span>
+    <h2>Post this anywhere. No website needed.</h2>
+    <p class="muted" style="margin-bottom:32px;">Copy the text below and post it as an Instagram note, a pinned tweet, a Facebook post, or your bio link. This is your storefront until you have clients.</p>
+
+    <div class="copy-block">
+      <span class="ctag">Offer page — copy and post anywhere</span>
+      <button class="copy-btn" onclick="cp(this,'offer')">Copy</button>
+      <pre id="offer">🖤 I help Phoenix businesses look professional online.
+
+If your Instagram is quiet or you don't have a website — I can fix both.
+
+WHAT I DO:
+✔ Write 12 custom social posts/month for your business
+✔ Build clean 5-page websites (mobile-friendly, fast)
+✔ Bundle both for one flat monthly rate
+
+PRICING:
+→ Social content only: $100/month
+→ Website only: $200 one-time
+→ Website + monthly content: $350 setup + $150/month
+
+WHAT YOU GET:
+— Posts written and ready to copy/paste
+— Website live within 48hrs
+— No contracts. No tech headaches. Just results.
+
+I'm based in Phoenix and only taking 3 new clients this month.
+
+DM me "START" and I'll send you a free sample post for your business today.</pre>
+    </div>
+
+    <div style="margin-top:48px;">
+      <h3>Where to post it</h3>
+      <div class="step-row" style="padding-top:20px;">
+        <span class="step-label">Instagram</span>
+        <div class="step-content">
+          <p>Post as a Note (top of DMs), add to your bio link, or post as a Story with a "DM me" sticker.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-label">Facebook</span>
+        <div class="step-content">
+          <p>Post in Phoenix / Scottsdale local business groups. Search "Phoenix small business" on Facebook — dozens of groups with thousands of local owners.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-label">Nextdoor</span>
+        <div class="step-content">
+          <p>Post in your local neighborhood as a service offer. Business owners live there too.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <span class="step-label">Google Maps</span>
+        <div class="step-content">
+          <p>Search your target business type. Message them directly through Google Business. Many never get cold messages — you'll stand out.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Noir Atelier — Phoenix, AZ</div>
+    <div class="footer-tag">Presence before profit becomes visible.</div>
+  </div>
+</footer>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cp(btn, id) {
+  const el = document.getElementById(id);
+  const text = el.tagName === 'PRE' ? el.innerText : el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied';
+    btn.classList.add('ok');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('ok');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
